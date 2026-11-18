@@ -1,5 +1,6 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><title>Seoyeon Lim</title><meta name="description" content="Seoyeon (Ellie) Lim: projects, research, teaching, and service.">
-</head><body><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Libre+Franklin:wght@400;500;600&amp;display=swap"><style id="s">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Seoyeon Lim</title><meta name="description" content="Seoyeon (Ellie) Lim: projects, research, teaching, and service.">
+</head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Libre+Franklin:wght@400;500;600&amp;display=swap"><style id="s">
 /* Layout: sticky left index of activities; right column holds the intro, then one box per activity in rotating green, red and blue, all open by default, then a plain photo gallery. */
 :root{
   --bg:#fcfcfa; --panel:#ffffff; --fg:#1f2321; --muted:#646b67; --rule:#e2e5e1; --edit:#fff6d6;
@@ -87,6 +88,12 @@ main{display:flex;flex-direction:column;gap:40px;min-width:0}
 .levels{border-collapse:collapse;font-size:.88rem;width:100%;max-width:460px}
 .levels td{padding:4px 12px 4px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 .levels td:first-child{font-family:var(--sans);color:var(--c);font-weight:600;font-size:.78rem;white-space:nowrap;width:4.5em;font-variant-numeric:tabular-nums}
+.news{display:flex;flex-direction:column;gap:6px}
+.news ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 18px;font-family:var(--sans);font-size:.85rem}
+.news li{min-width:0}
+.news a{color:var(--c);font-weight:600;text-decoration:none}
+.news a:hover{text-decoration:underline}
+.news .src{color:var(--muted);font-size:.78rem}
 .go{font-family:var(--sans);font-size:.88rem;font-weight:600;color:var(--c)}
 
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
@@ -356,6 +363,65 @@ body.editing .soon{display:none}
      "caption": "Schoolhouse tutoring portfolio: 36 hours, 30 sessions, learners from 16 countries",
      "row": 2
     }
+   ],
+   "newsLabel": "News articles about Angels",
+   "news": [
+    {
+     "url": "https://www.gdtimes.kr/953052",
+     "source": "gdtimes.kr"
+    },
+    {
+     "url": "https://www.asn24.com/news/articleView.html?idxno=373955",
+     "source": "asn24.com"
+    },
+    {
+     "url": "https://www.dhtoday.com/news/articleView.html?idxno=160637",
+     "source": "dhtoday.com"
+    },
+    {
+     "url": "https://www.kijnews.com/news/articleView.html?idxno=42147",
+     "source": "kijnews.com"
+    },
+    {
+     "url": "http://www.gynews.co.kr/news/articleView.html?idxno=24587",
+     "source": "gynews.co.kr"
+    },
+    {
+     "url": "http://www.gynews.co.kr/news/articleView.html?idxno=21515",
+     "source": "gynews.co.kr"
+    },
+    {
+     "url": "https://www.gdtimes.kr/881388",
+     "source": "gdtimes.kr"
+    },
+    {
+     "url": "http://www.suwonnews.co.kr/news/articleView.html?idxno=21768",
+     "source": "suwonnews.co.kr"
+    },
+    {
+     "url": "https://www.gdtimes.kr/835028",
+     "source": "gdtimes.kr"
+    },
+    {
+     "url": "https://www.giview.co.kr/news/article.html?no=179543",
+     "source": "giview.co.kr"
+    },
+    {
+     "url": "https://www.post24.kr/271336",
+     "source": "post24.kr"
+    },
+    {
+     "url": "https://www.post24.kr/249060",
+     "source": "post24.kr"
+    },
+    {
+     "url": "https://www.gnjn.co.kr/news/articleView.html?idxno=62645",
+     "source": "gnjn.co.kr"
+    },
+    {
+     "url": "http://m.yonginnews.net/news/articleView.html?idxno=100543",
+     "source": "yonginnews.net"
+    }
    ]
   },
   {
@@ -600,6 +666,7 @@ body.editing .soon{display:none}
   function boxContent(it,i){
     var k='items.'+i, h='';
     h+=f('p',k+'.body','body','Description: what you did, your role, what changed');
+    if((it.news||[]).length&&!editing){h+='<div class="news"><div class="meta">'+esc(it.newsLabel||'News articles')+'</div><ul>'+it.news.map(function(n,j){return '<li><a href="'+esc(n.url)+'" target="_blank" rel="noopener">News article '+(j+1)+' ↗</a> <span class="src">'+esc(n.source)+'</span></li>';}).join('')+'</ul></div>';}
     var early=(it.entries||[]).length&&(it.photos||[]).length;
     if(early) h+=photos(it.photos,false);
     var useTabs=it.tabs&&!editing&&(it.entries||[]).length>1, cur=tabIdx[it.id]||0;
@@ -747,4 +814,5 @@ body.editing .soon{display:none}
     },function(){});
   }
 })();
-</script></body></html>
+</script>
+</body></html>
